@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://www.aerotroglo.fr/aerogommage-troglodyte-mur-apres.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23EFE9DD'/%3E%3Cpath d='M8 32V20a12 12 0 0 1 24 0v12' fill='none' stroke='%231D1A16' stroke-width='3.5'/%3E%3Cpath d='M15 32v-9a5 5 0 0 1 10 0v9' fill='%231F5E63'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://www.aerotroglo.fr/#entreprise","name":"AEROTROGLO","description":"Décapage par aérogommage des maisons troglodytes en tuffeau","url":"https://www.aerotroglo.fr/","telephone":"+33658972111","email":"aerograndouest@gmail.com","image":"https://www.aerotroglo.fr/aerogommage-troglodyte-mur-apres.jpg","address":{"@type":"PostalAddress","streetAddress":"152 avenue du Général Patton","postalCode":"49000","addressLocality":"Angers","addressRegion":"Pays de la Loire","addressCountry":"FR"},"areaServed":[{"@type":"City","name":"Saumur"},{"@type":"City","name":"Turquant"},{"@type":"City","name":"Montsoreau"},{"@type":"City","name":"Doué-en-Anjou"},{"@type":"City","name":"Vouvray"},{"@type":"City","name":"Chinon"},{"@type":"AdministrativeArea","name":"Maine-et-Loire"},{"@type":"AdministrativeArea","name":"Indre-et-Loire"}],"review":{"@type":"Review","author":{"@type":"Person","name":"Juliette"},"reviewBody":"Vous avez fait un super travail, vous et vos collègues. Les murs et plafonds ont retrouvé leur éclat."}},{"@type":"WebSite","name":"AEROTROGLO","url":"https://www.aerotroglo.fr/","inLanguage":"fr-FR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://www.aerotroglo.fr/#entreprise","name":"AEROTROGLO","description":"Décapage par aérogommage des maisons troglodytes en tuffeau","url":"https://www.aerotroglo.fr/","telephone":"+33658972111","email":"aerograndouest@gmail.com","image":"https://www.aerotroglo.fr/aerogommage-troglodyte-mur-apres.jpg","address":{"@type":"PostalAddress","streetAddress":"152 avenue du Général Patton","postalCode":"49000","addressLocality":"Angers","addressRegion":"Pays de la Loire","addressCountry":"FR"},"areaServed":[{"@type":"City","name":"Saumur"},{"@type":"City","name":"Turquant"},{"@type":"City","name":"Montsoreau"},{"@type":"City","name":"Doué-en-Anjou"},{"@type":"City","name":"Vouvray"},{"@type":"City","name":"Chinon"},{"@type":"AdministrativeArea","name":"Maine-et-Loire"},{"@type":"AdministrativeArea","name":"Indre-et-Loire"}],"review":{"@type":"Review","author":{"@type":"Person","name":"Juliette"},"reviewBody":"Vous avez fait un super travail, vous et vos collègues. Les murs et plafonds ont retrouvé leur éclat."}},{"@type":"VideoObject","name":"Visite d'un chantier d'aérogommage dans un troglodyte","description":"Chantier d'aérogommage en cours dans une maison troglodyte : compresseur, aspiration de la poussière, pièces bâchées et confinées.","thumbnailUrl":"https://www.aerotroglo.fr/chantier-aerogommage-troglodyte-affiche.jpg","contentUrl":"https://www.aerotroglo.fr/chantier-aerogommage-troglodyte.mp4","uploadDate":"2026-12-27","duration":"PT35S"},{"@type":"WebSite","name":"AEROTROGLO","url":"https://www.aerotroglo.fr/","inLanguage":"fr-FR"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -78,6 +78,13 @@ h1{font-size:54px;font-weight:800}
 .pics figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
 .pics figcaption{font-size:14px;color:var(--muted)}
+.visite{display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:var(--ink);color:var(--onDark);border-radius:12px;padding:28px}
+.visite video{flex:0 0 auto;width:min(100%,300px);height:auto;aspect-ratio:9/16;border-radius:10px;background:#000;object-fit:cover}
+.visite-txt{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.visite-txt h3{font-size:26px;color:var(--onDark)}
+.visite-txt p,.visite-txt li{color:var(--onDark2);font-size:16px}
+.visite-txt ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:700px){.visite{padding:20px;gap:20px}.visite video{width:100%;max-width:360px;margin:0 auto}}
 /* tableau */
 .tbl{overflow-x:auto}
 table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:16px}
@@ -213,6 +220,22 @@ footer{border-top:1px solid #D6CDBB}
 <figure><img src="zone-test-aerogommage-tuffeau.jpg" loading="lazy" width="825" height="1100" alt="Paroi de tuffeau : partie claire déjà traitée, partie grise d'origine"><figcaption>Zone test : la pierre traitée à côté de la pierre d'origine</figcaption></figure>
 <figure><img src="aerogommage-voute-cave-troglodyte.jpg" loading="lazy" width="619" height="1100" alt="Opérateur en combinaison et casque ventilé aérogommant une voûte de cave"><figcaption>Aérogommage en combinaison et casque ventilé</figcaption></figure>
 <figure><img src="chantier-confine-aspiration-cave.jpg" loading="lazy" width="825" height="1100" alt="Cave bâchée avec gaine orange d'aspiration de la poussière"><figcaption>Chantier confiné : bâches et gaine d'aspiration</figcaption></figure>
+</div>
+<div class="visite">
+<video controls muted playsinline preload="none" poster="chantier-aerogommage-troglodyte-affiche.jpg" width="450" height="800" aria-label="Visite filmée d'un chantier d'aérogommage dans un troglodyte">
+<source src="chantier-aerogommage-troglodyte.mp4" type="video/mp4">
+</video>
+<div class="visite-txt">
+<h3>Visite d'un chantier en cours</h3>
+<p>35 secondes dans un troglodyte en plein aérogommage, du coteau jusqu'au fond de la cave :</p>
+<ul>
+<li>signalisation et compresseur installés à l'extérieur ;</li>
+<li>gaine d'aspiration qui évacue la poussière hors du troglo ;</li>
+<li>pièces bâchées et confinées, mobilier protégé ;</li>
+<li>opérateur en combinaison et casque ventilé.</li>
+</ul>
+<a class="btn" href="#devis">Demander ma zone test gratuite</a>
+</div>
 </div>
 </div>
 </section>
