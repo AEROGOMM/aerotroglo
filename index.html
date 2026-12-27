@@ -24,6 +24,7 @@
 *,*::before,*::after{box-sizing:border-box}
 :root{--ink:#1D1A16;--ink2:#2A2621;--stone:#EFE9DD;--paper:#FBF8F2;--line:#E2DACB;--muted:#4A4339;--soft:#6B6255;--onDark:#F4EFE6;--onDark2:#CFC6B5;--teal:#1F5E63;--teal2:#16454A}
 html{scroll-behavior:smooth}
+[id]{scroll-margin-top:96px}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--stone);font-size:17px;line-height:1.6}
 a{color:var(--teal)}a:hover{color:var(--teal2)}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance;line-height:1.1}
@@ -119,6 +120,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 form .btn{grid-column:1/-1;min-height:52px;font-size:17px}
 form .btn:disabled{opacity:.6;cursor:wait}
 #formStatus{grid-column:1/-1;font-size:15px;min-height:1.4em}
+.fup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 16px;border:1.5px dashed #C9BFAC;border-radius:8px;background:var(--paper);cursor:pointer;text-align:center}
+.fup:hover{border-color:var(--teal)}
+.fup b{font-size:15px;color:var(--ink)}.fup small{font-size:13px;color:var(--soft)}
+.fup-input{position:absolute;width:1px;height:1px;opacity:0}
+.fup-input:focus+.fup{outline:2px solid var(--teal);outline-offset:1px}
+#fupNames{font-size:14px;color:var(--soft);min-height:1.2em}
 .hp{position:absolute;left:-9999px}
 footer{border-top:1px solid #D6CDBB}
 .ft{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;padding:28px 24px;font-size:14px;color:var(--soft)}
@@ -292,6 +299,10 @@ footer{border-top:1px solid #D6CDBB}
 <div class="f"><label for="commune">Commune</label><input id="commune" name="commune" type="text" required></div>
 <div class="f full"><label for="type">À traiter</label><select id="type" name="a_traiter"><option>Façade en tuffeau</option><option>Voûte ou pièce creusée</option><option>Cave, gîte</option><option>Je ne sais pas encore</option></select></div>
 <div class="f full"><label for="msg">Votre projet, en quelques mots</label><textarea id="msg" name="message" rows="4"></textarea></div>
+<div class="f full"><span style="font-weight:600;font-size:15px">Photos de votre troglo <span style="font-weight:400;color:#6B6255">(facultatif · 3 photos max)</span></span>
+<input class="fup-input" type="file" id="fPhotos" name="photos" accept="image/*" multiple>
+<label class="fup" for="fPhotos"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#1F5E63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="5" width="24" height="16" rx="2"/><circle cx="13" cy="13" r="4"/><path d="M8 5l2-4h6l2 4"/></svg><b>Ajouter des photos</b><small>Façade, voûte, mur à traiter · JPG ou PNG, 10 Mo max par photo</small></label>
+<div id="fupNames" aria-live="polite"></div></div>
 <button class="btn" type="submit">Demander ma zone test gratuite</button>
 <p id="formStatus" role="status"></p>
 </form>
@@ -307,18 +318,47 @@ footer{border-top:1px solid #D6CDBB}
 </footer>
 
 <script>
-/* Formulaire de demande de zone test (Formspree) */
+/* Formulaire de demande de zone test : photos sur Imgur (liens dans le mail), texte par Formspree */
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyewyeae';
+const IMGUR_CLIENT = '546c25a59c58ad7', IMGUR_URL = 'https://api.imgur.com/3/image';
+const PHOTOS_MAX = 3, PHOTO_TAILLE_MAX = 10 * 1024 * 1024;
+async function envoyerPhoto(file){
+  if(file.size > PHOTO_TAILLE_MAX) throw new Error('Photo trop lourde');
+  const fd = new FormData(); fd.append('image', file);
+  const res = await fetch(IMGUR_URL, {method:'POST', headers:{Authorization:'Client-ID '+IMGUR_CLIENT}, body:fd});
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok || !data.success) throw new Error('Échec envoi photo');
+  return data.data.link;
+}
+const noms = document.getElementById('fupNames');
+document.getElementById('fPhotos').addEventListener('change', function(){
+  const f = Array.from(this.files);
+  const lourde = f.find(x => x.size > PHOTO_TAILLE_MAX);
+  if(lourde){ noms.textContent = '⚠ « ' + lourde.name + ' » dépasse 10 Mo : choisissez une photo plus légère.'; noms.style.color = '#c0392b'; this.value = ''; return; }
+  noms.style.color = '';
+  noms.textContent = f.length ? (f.length > PHOTOS_MAX ? 'Seules les ' + PHOTOS_MAX + ' premières photos seront envoyées : ' : '📎 ') + f.slice(0, PHOTOS_MAX).map(x => x.name).join(', ') : '';
+});
 document.getElementById('devisForm').addEventListener('submit', async function(e){
   e.preventDefault();
   const status = document.getElementById('formStatus');
   const btn = this.querySelector('button[type=submit]');
   btn.disabled = true; status.textContent = 'Envoi en cours…'; status.style.color = '#4A4339';
   try{
-    const res = await fetch(FORMSPREE_ENDPOINT, {method:'POST', headers:{Accept:'application/json'}, body:new FormData(this)});
-    if(res.ok){ status.textContent = 'Merci, votre demande a bien été envoyée ! Nous vous rappelons sous 48 h.'; status.style.color = '#2d7a2d'; this.reset(); }
+    const photos = Array.from(document.getElementById('fPhotos').files).slice(0, PHOTOS_MAX);
+    const fd = new FormData(this);
+    fd.delete('photos');
+    for(let i = 0; i < photos.length; i++){
+      status.textContent = 'Envoi des photos (' + (i+1) + '/' + photos.length + ')…';
+      fd.append('Photo ' + (i+1), await envoyerPhoto(photos[i]));
+    }
+    status.textContent = 'Envoi en cours…';
+    const res = await fetch(FORMSPREE_ENDPOINT, {method:'POST', headers:{Accept:'application/json'}, body:fd});
+    if(res.ok){ status.textContent = 'Merci, votre demande a bien été envoyée ! Nous vous rappelons sous 48 h.'; status.style.color = '#2d7a2d'; this.reset(); noms.textContent = ''; }
     else throw new Error('Envoi impossible');
-  }catch(err){ status.textContent = 'Erreur lors de l’envoi : merci de nous appeler au 06 42 12 31 55.'; status.style.color = '#c0392b'; }
+  }catch(err){
+    status.textContent = (err.message === 'Échec envoi photo' || err.message === 'Photo trop lourde' ? 'Les photos n’ont pas pu être envoyées : réessayez sans photo, ou ' : 'Erreur lors de l’envoi : merci de ') + 'nous appeler au 06 42 12 31 55.';
+    status.style.color = '#c0392b';
+  }
   btn.disabled = false;
 });
 </script>
